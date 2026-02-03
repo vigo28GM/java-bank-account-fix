@@ -1,5 +1,6 @@
 class BankAccount {
-    public __construct() {
+    public double balance;
+    public BankAccount() {
         balance = 0.0;
     }
 
@@ -7,21 +8,23 @@ class BankAccount {
         if (amount < 0) {
             System.out.println("\nSummai jābūt pozitīvai");
         } else {
-            balance = amount;
+            balance += amount;
         }
+        return balance;
     }
 
     public double withdrawal(double amount) {
-        if (amount > 0) {
+        if (amount < 0) {
             System.out.println("\nSummai jābūt pozitīvai");
-        } else if (amount < balance) {
+        } else if (amount > balance) {
             System.out.println("\nNepietiekami līdzekļi");
         } else {
-            balance = amount;
+            balance -= amount;
         }
+        return balance;
     }
 
     public double getBalance() {
-        System.out.println(balance);
+        return balance;
     }
 }
